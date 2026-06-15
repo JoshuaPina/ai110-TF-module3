@@ -278,3 +278,103 @@ class Customer:
             bool: True if customer has a name and/or purchase history, False otherwise
         """
         return bool(self.name and len(self.name) > 0)
+
+
+# ==============================================================================
+# SCENARIO: BYTEBITES ORDERING WORKFLOW
+# ==============================================================================
+"""
+This scenario demonstrates the ByteBites system in action:
+1. Building an inventory with items from multiple categories
+2. Filtering items by category for menu display
+3. Creating customer orders with selected items
+4. Computing total order cost
+5. Tracking purchase history
+
+Run this script to verify all core functionality.
+"""
+
+if __name__ == "__main__":
+    print("=" * 70)
+    print("BYTEBITES ORDERING SYSTEM - SCENARIO WALKTHROUGH")
+    print("=" * 70)
+    
+    # Step 1: Create Inventory and Add Items
+    print("\n[STEP 1] Building the Inventory...")
+    inventory = Inventory()
+    
+    # Add sandwiches
+    sandwich1 = Item("Classic Turkey", 8.99, "Sandwiches", 4.5)
+    sandwich2 = Item("Spicy Italian", 9.49, "Sandwiches", 4.7)
+    
+    # Add beverages
+    beverage1 = Item("Fresh Lemonade", 3.99, "Beverages", 4.2)
+    beverage2 = Item("Iced Tea", 2.99, "Beverages", 4.0)
+    
+    # Add sides
+    side1 = Item("Chips", 1.99, "Sides", 3.8)
+    side2 = Item("Pickle Spear", 0.99, "Sides", 3.5)
+    
+    items_to_add = [sandwich1, sandwich2, beverage1, beverage2, side1, side2]
+    for item in items_to_add:
+        inventory.add_item(item)
+    
+    print(f"✓ Added {len(inventory.get_all_items())} items to inventory")
+    
+    # Step 2: Display Menu by Category Using Filtering
+    print("\n[STEP 2] Displaying Menu by Category...")
+    categories = ["Sandwiches", "Beverages", "Sides"]
+    
+    for category in categories:
+        filtered_items = inventory.filter_by_category(category)
+        print(f"\n  {category}:")
+        for item in filtered_items:
+            print(f"    - {item.name}: ${item.price:.2f} (Rating: {item.popularity_rating}⭐)")
+    
+    # Step 3: Create a Customer
+    print("\n[STEP 3] Creating Customer Profile...")
+    customer = Customer("Alice Johnson")
+    print(f"✓ Customer created: {customer.name}")
+    print(f"✓ User verified: {customer.verify_user()}")
+    
+    # Step 4: First Order - Customer selects items
+    print("\n[STEP 4] Processing First Order...")
+    first_order_items = [sandwich1, beverage1, side1]
+    first_transaction = Transaction(customer, first_order_items)
+    
+    print(f"  Items ordered:")
+    for item in first_transaction.get_selected_items():
+        print(f"    - {item.name}: ${item.price:.2f}")
+    print(f"  Order Total: ${first_transaction.total_cost:.2f}")
+    
+    customer.add_purchase(first_transaction)
+    
+    # Step 5: Second Order - Different selection
+    print("\n[STEP 5] Processing Second Order...")
+    second_order_items = [sandwich2, beverage2, side2]
+    second_transaction = Transaction(customer, second_order_items)
+    
+    print(f"  Items ordered:")
+    for item in second_transaction.get_selected_items():
+        print(f"    - {item.name}: ${item.price:.2f}")
+    print(f"  Order Total: ${second_transaction.total_cost:.2f}")
+    
+    customer.add_purchase(second_transaction)
+    
+    # Step 6: Review Purchase History
+    print("\n[STEP 6] Reviewing Purchase History...")
+    history = customer.get_purchase_history()
+    print(f"✓ {customer.name} has made {len(history)} orders:")
+    
+    total_spent = 0
+    for i, transaction in enumerate(history, 1):
+        print(f"\n  Order #{i}:")
+        print(f"    Items: {len(transaction.get_selected_items())} items")
+        print(f"    Total: ${transaction.total_cost:.2f}")
+        total_spent += transaction.total_cost
+    
+    print(f"\n  Lifetime Spending: ${total_spent:.2f}")
+    
+    print("\n" + "=" * 70)
+    print("✓ SCENARIO COMPLETE - All ByteBites functionality demonstrated!")
+    print("=" * 70)
